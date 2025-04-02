@@ -9,8 +9,8 @@ const TodoList: React.FC = () => {
   const { todos } = useTodo();
   const [filter, setFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('');
-  const [priorityFilter, setPriorityFilter] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all-categories');
+  const [priorityFilter, setPriorityFilter] = useState('all-priorities');
 
   const filteredTodos = useMemo(() => {
     return todos
@@ -23,10 +23,10 @@ const TodoList: React.FC = () => {
         todo.text.toLowerCase().includes(searchTerm.toLowerCase())
       )
       .filter(todo => 
-        !categoryFilter || todo.category === categoryFilter
+        categoryFilter === 'all-categories' || todo.category === categoryFilter
       )
       .filter(todo => 
-        !priorityFilter || todo.priority === priorityFilter
+        priorityFilter === 'all-priorities' || todo.priority === priorityFilter
       );
   }, [todos, filter, searchTerm, categoryFilter, priorityFilter]);
 
@@ -58,7 +58,7 @@ const TodoList: React.FC = () => {
           </div>
         ) : (
           <div className="text-center py-10 text-muted-foreground">
-            {searchTerm || categoryFilter || priorityFilter ? 
+            {searchTerm || categoryFilter !== 'all-categories' || priorityFilter !== 'all-priorities' ? 
               "No tasks match your filters." : 
               filter === 'completed' ? 
                 "You haven't completed any tasks yet." : 
