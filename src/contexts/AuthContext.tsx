@@ -96,8 +96,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch (error: any) {
       let errorMessage = "There was an error creating your account.";
       
+      // Check for specific error messages
+      if (error.message === 'Email already registered') {
+        errorMessage = "This email is already registered. Please use a different email.";
+      }
       // Network error (Flask server not running)
-      if (error.message && error.message.includes('Cannot connect to the server')) {
+      else if (error.message && error.message.includes('Cannot connect to the server')) {
         errorMessage = error.message;
       } else if (error instanceof Error) {
         errorMessage = error.message;
