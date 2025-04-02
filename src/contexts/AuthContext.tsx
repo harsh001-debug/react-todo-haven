@@ -1,3 +1,4 @@
+
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/components/ui/use-toast';
@@ -55,9 +56,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       } else {
         throw new Error(response.message || 'Login failed');
       }
-    } catch (error) {
+    } catch (error: any) {
       let errorMessage = "Please check your credentials and try again.";
-      if (error instanceof Error) {
+      
+      // Network error (Flask server not running)
+      if (error.message && error.message.includes('Cannot connect to the server')) {
+        errorMessage = error.message;
+      } else if (error instanceof Error) {
         errorMessage = error.message;
       }
       
@@ -88,9 +93,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       } else {
         throw new Error(response.message || 'Signup failed');
       }
-    } catch (error) {
+    } catch (error: any) {
       let errorMessage = "There was an error creating your account.";
-      if (error instanceof Error) {
+      
+      // Network error (Flask server not running)
+      if (error.message && error.message.includes('Cannot connect to the server')) {
+        errorMessage = error.message;
+      } else if (error instanceof Error) {
         errorMessage = error.message;
       }
       
