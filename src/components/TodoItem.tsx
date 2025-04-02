@@ -31,12 +31,16 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
   const { toggleTodo, deleteTodo, editTodo } = useTodo();
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [editedText, setEditedText] = useState(todo.text);
-  const [editedPriority, setEditedPriority] = useState(todo.priority);
+  const [editedPriority, setEditedPriority] = useState<'low' | 'medium' | 'high'>(todo.priority);
   const [editedCategory, setEditedCategory] = useState(todo.category || '');
 
   const handleEdit = () => {
-    editTodo(todo.id, editedText, editedPriority as 'low' | 'medium' | 'high', editedCategory || undefined);
+    editTodo(todo.id, editedText, editedPriority, editedCategory || undefined);
     setIsEditOpen(false);
+  };
+
+  const handlePriorityChange = (value: string) => {
+    setEditedPriority(value as 'low' | 'medium' | 'high');
   };
 
   const getPriorityColor = (priority: string) => {
@@ -101,7 +105,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
                 <Label htmlFor="priority">Priority</Label>
                 <Select 
                   value={editedPriority} 
-                  onValueChange={setEditedPriority}
+                  onValueChange={handlePriorityChange}
                 >
                   <SelectTrigger>
                     <SelectValue placeholder="Select priority" />
