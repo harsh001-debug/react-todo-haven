@@ -1,73 +1,82 @@
-# Welcome to your Lovable project
 
-## Project info
+# TodoHaven
 
-**URL**: https://lovable.dev/projects/a0a859b0-f21e-4375-893e-69c913f5dd54
+A full-stack Todo application built with React, TypeScript, and Flask.
 
-## How can I edit this code?
+## Frontend Features
+- User authentication
+- Todo management with categories and priorities
+- Task filtering and searching
+- Responsive design with Tailwind CSS
+- Advanced UI components with Shadcn UI
 
-There are several ways of editing your application.
+## Backend Features
+- RESTful API built with Flask
+- User authentication
+- Todo CRUD operations
+- Data persistence (JSON file-based for simplicity)
 
-**Use Lovable**
+## Getting Started
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a0a859b0-f21e-4375-893e-69c913f5dd54) and start prompting.
+### Prerequisites
+- Node.js
+- Python 3.6+
+- npm or yarn
 
-Changes made via Lovable will be committed automatically to this repo.
+### Running the Frontend
+1. Install dependencies:
+```
+npm install
+```
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+2. Start the development server:
+```
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The frontend will be available at http://localhost:5173
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Running the Backend
+1. Navigate to the server directory:
+```
+cd server
+```
 
-**Use GitHub Codespaces**
+2. Create a virtual environment (optional but recommended):
+```
+python -m venv venv
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+3. Activate the virtual environment:
+- On Windows:
+  ```
+  venv\Scripts\activate
+  ```
+- On macOS/Linux:
+  ```
+  source venv/bin/activate
+  ```
 
-## What technologies are used for this project?
+4. Install dependencies:
+```
+pip install -r requirements.txt
+```
 
-This project is built with:
+5. Start the Flask server:
+```
+python app.py
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The backend API will be available at http://localhost:5000
 
-## How can I deploy this project?
+## API Endpoints
 
-Simply open [Lovable](https://lovable.dev/projects/a0a859b0-f21e-4375-893e-69c913f5dd54) and click on Share -> Publish.
+### Authentication
+- POST /api/auth/register - Register a new user
+- POST /api/auth/login - Login existing user
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes it is!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+### Todo Management
+- GET /api/todos - Get all todos for a user
+- POST /api/todos - Create a new todo
+- PUT /api/todos/:id - Update a todo
+- DELETE /api/todos/:id - Delete a todo

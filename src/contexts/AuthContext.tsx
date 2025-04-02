@@ -1,7 +1,7 @@
-
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/components/ui/use-toast';
+import { authAPI } from '@/services/api';
 
 interface User {
   id: string;
@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const { toast } = useToast();
 
   useEffect(() => {
-    // For demo purposes, we'll check localStorage for a stored user
+    // Check if user is stored in localStorage
     const storedUser = localStorage.getItem('todoUser');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
@@ -42,28 +42,28 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const login = async (email: string, password: string) => {
     setIsLoading(true);
     try {
-      // In a real app, this would be an API call to your Flask backend
-      // For this demo, we'll simulate a successful login
-      const mockUser = {
-        id: '1',
-        username: email.split('@')[0],
-        email,
-      };
+      const response = await authAPI.login(email, password);
       
-      // Simulate network delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      setUser(mockUser);
-      localStorage.setItem('todoUser', JSON.stringify(mockUser));
-      toast({
-        title: "Login successful",
-        description: "Welcome back!",
-      });
-      navigate('/dashboard');
+      if (response.success) {
+        setUser(response.user);
+        localStorage.setItem('todoUser', JSON.stringify(response.user));
+        toast({
+          title: "Login successful",
+          description: "Welcome back!",
+        });
+        navigate('/dashboard');
+      } else {
+        throw new Error(response.message || 'Login failed');
+      }
     } catch (error) {
+      let errorMessage = "Please check your credentials and try again.";
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+      
       toast({
         title: "Login failed",
-        description: "Please check your credentials and try again.",
+        description: errorMessage,
         variant: "destructive",
       });
       console.error('Login error:', error);
@@ -75,28 +75,28 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const signup = async (username: string, email: string, password: string) => {
     setIsLoading(true);
     try {
-      // In a real app, this would be an API call to your Flask backend
-      // For this demo, we'll simulate a successful signup
-      const mockUser = {
-        id: '1',
-        username,
-        email,
-      };
+      const response = await authAPI.register(username, email, password);
       
-      // Simulate network delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      setUser(mockUser);
-      localStorage.setItem('todoUser', JSON.stringify(mockUser));
-      toast({
-        title: "Account created",
-        description: "Your account has been successfully created!",
-      });
-      navigate('/dashboard');
+      if (response.success) {
+        setUser(response.user);
+        localStorage.setItem('todoUser', JSON.stringify(response.user));
+        toast({
+          title: "Account created",
+          description: "Your account has been successfully created!",
+        });
+        navigate('/dashboard');
+      } else {
+        throw new Error(response.message || 'Signup failed');
+      }
     } catch (error) {
+      let errorMessage = "There was an error creating your account.";
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+      
       toast({
         title: "Signup failed",
-        description: "There was an error creating your account.",
+        description: errorMessage,
         variant: "destructive",
       });
       console.error('Signup error:', error);
