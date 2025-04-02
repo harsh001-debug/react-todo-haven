@@ -19,12 +19,12 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="auth-container">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md mb-8">
+    <div className="auth-container px-4 sm:px-6">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md mb-6 sm:mb-8">
         <div className="flex justify-center">
-          <ClipboardList className="h-12 w-12 text-primary" />
+          <ClipboardList className="h-10 w-10 sm:h-12 sm:w-12 text-primary" />
         </div>
-        <h2 className="mt-3 text-center text-3xl font-extrabold text-gray-900">
+        <h2 className="mt-3 text-center text-2xl sm:text-3xl font-extrabold text-gray-900">
           TodoHaven
         </h2>
         <p className="mt-2 text-center text-sm text-gray-600">
@@ -32,9 +32,9 @@ const Login: React.FC = () => {
         </p>
       </div>
       
-      <div className="auth-card">
+      <div className="auth-card w-full max-w-md mx-auto">
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl">Welcome back</CardTitle>
+          <CardTitle className="text-xl sm:text-2xl">Welcome back</CardTitle>
           <CardDescription>
             Enter your credentials to sign in to your account
           </CardDescription>

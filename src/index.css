@@ -80,7 +80,7 @@
 /* Custom components */
 @layer components {
   .todo-item {
-    @apply flex items-center justify-between p-3 mb-2 rounded-lg border border-border transition-all hover:shadow-sm;
+    @apply flex items-center justify-between p-2 sm:p-3 mb-2 rounded-lg border border-border transition-all hover:shadow-sm;
   }
   
   .todo-item.completed {
@@ -88,10 +88,87 @@
   }
   
   .auth-container {
-    @apply flex min-h-screen flex-col justify-center py-12 sm:px-6 lg:px-8 bg-gradient-to-b from-secondary to-background;
+    @apply flex min-h-screen flex-col justify-center py-8 sm:py-12 bg-gradient-to-b from-secondary to-background;
   }
   
   .auth-card {
-    @apply mx-auto w-full max-w-md rounded-xl bg-white p-8 shadow-lg;
+    @apply mx-auto w-full max-w-md rounded-xl bg-white p-6 sm:p-8 shadow-lg;
   }
+
+  /* Responsive utilities */
+  .container-fluid {
+    @apply w-full px-4 sm:px-6 md:px-8 mx-auto max-w-7xl;
+  }
+  
+  .responsive-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4;
+  }
+  
+  .mobile-menu-container {
+    @apply fixed inset-0 z-50 flex md:hidden;
+  }
+  
+  .responsive-padding {
+    @apply p-3 sm:p-4 md:p-6;
+  }
+  
+  .responsive-margin {
+    @apply m-3 sm:m-4 md:m-6;
+  }
+}
+
+/* Adjust app container for mobile */
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  #root {
+    padding: 1rem 2rem;
+  }
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 1em;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 2em;
+  }
+}
+
+.read-the-docs {
+  color: #888;
 }

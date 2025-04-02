@@ -31,14 +31,14 @@ const TodoList: React.FC = () => {
   }, [todos, filter, searchTerm, categoryFilter, priorityFilter]);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Your Tasks</CardTitle>
+    <Card className="shadow-sm">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-lg sm:text-xl">Your Tasks</CardTitle>
         <CardDescription>
           Manage your tasks efficiently. {filteredTodos.length} task{filteredTodos.length !== 1 ? 's' : ''} displayed.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-3 sm:px-6">
         <TodoFilter
           filter={filter}
           setFilter={setFilter}
@@ -57,7 +57,7 @@ const TodoList: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-10 text-muted-foreground">
+          <div className="text-center py-8 sm:py-10 text-muted-foreground">
             {searchTerm || categoryFilter !== 'all-categories' || priorityFilter !== 'all-priorities' ? 
               "No tasks match your filters." : 
               filter === 'completed' ? 
